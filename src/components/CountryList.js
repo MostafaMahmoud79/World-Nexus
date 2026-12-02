@@ -1,8 +1,7 @@
 import React from 'react';
 import { useEffect, useRef, useState } from "react";
 import { useNavigate } from "react-router-dom";
-import { API_COUNTRIES } from "../services/api";
-import axios from "axios";
+import { loadCountries } from "../services/api";
 import spinner from "../icons/spin.gif";
 
 // CountryList component receives searchCountry and selectedRegion as props
@@ -21,12 +20,9 @@ const CountryList = ({ searchCountry, selectedRegion }) => {
   }, []);
 
   const fetchAllCountries = () => {
-    axios
-      .get(
-        `${API_COUNTRIES}all?fields=flags,name,population,region,capital,cca3`
-      )
-      .then((response) => {
-        setCountries(response.data);
+    loadCountries()
+      .then((data) => {
+        setCountries(data);
         setLoading(false);
       })
       .catch((error) => {

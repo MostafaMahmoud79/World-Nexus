@@ -1,8 +1,7 @@
 import React from 'react';
-import axios from "axios";
 import { useEffect, useState, useCallback } from "react";
 import { useParams } from "react-router-dom";
-import { API_COUNTRY_CODE } from "../services/api";
+import { loadCountry } from "../services/api";
 import { useNavigate } from "react-router-dom";
 import spinner from "../icons/spin.gif";
 
@@ -14,12 +13,9 @@ const DetailsList = () => {
 
   // استخدام useCallback لتحسين الأداء ولتجنب تعريف الدالة في كل مرة
   const fetchCountryDetails = useCallback(() => {
-    axios
-      .get(
-        `${API_COUNTRY_CODE}${countryCode}?fields=flags,name,population,region,subregion,capital,tld,currencies,languages,translations,borders,cca3`
-      )
-      .then((response) => {
-        setCountryDetails(response.data);
+    loadCountry(countryCode)
+      .then((country) => {
+        setCountryDetails(country || {});
         setLoading(false);
       })
       .catch((error) => {
